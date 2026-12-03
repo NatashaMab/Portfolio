@@ -8,6 +8,8 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -78,12 +80,27 @@ public class ExcelReader {
                 Cell endDateCell = row.getCell(5);
 
                 if(nameCell != null && descriptionCell != null && yearCell != null && maximumCapacityCell != null && startDateCell != null && endDateCell != null  ){
-                    String name = nameCell.getStringCellValue();
+                    String groupName = nameCell.getStringCellValue();
+                    String name = groupName + "_" + System.currentTimeMillis();
                     String description = descriptionCell.getStringCellValue();
                     String year = String.valueOf(yearCell.getNumericCellValue());
                     String maximumCapacity = String.valueOf(maximumCapacityCell.getNumericCellValue());
-                    String startDate = String.valueOf(startDateCell.getDateCellValue());
-                    String endDate = String.valueOf(endDateCell.getDateCellValue());
+
+                    //String startDate = String.valueOf(startDateCell.getDateCellValue());
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+                    String startDate = startDateCell.getDateCellValue()
+                            .toInstant()
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDate()
+                            .format(formatter);
+
+                    //String endDate = String.valueOf(endDateCell.getDateCellValue());
+                    String endDate = endDateCell.getDateCellValue()
+                            .toInstant()
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDate()
+                            .format(formatter);
 
                     loginData.add(new Object[]{name, description, year, maximumCapacity, startDate, endDate});
                     System.out.println("Loaded group information from Excel");

@@ -3,6 +3,7 @@ package utils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -14,26 +15,20 @@ public class Utilities {
 
     public void clickElement(By locator, WebDriver driver) {
 
-        WebDriverWait wait = new WebDriverWait(
-                driver, Duration.ofSeconds(10)
-        );
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        WebElement element = wait.until(
-                ExpectedConditions.elementToBeClickable(locator)
-        );
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
 
         element.click();
     }
 
     public void enterText(WebDriver driver, By locator, String text) {
 
-        WebDriverWait wait = new WebDriverWait(
-                driver, Duration.ofSeconds(10)
-        );
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        WebElement element = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(locator)
-        );
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+
+        element.clear();
 
         element.sendKeys(text);
     }

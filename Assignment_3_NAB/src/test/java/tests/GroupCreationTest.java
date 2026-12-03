@@ -51,6 +51,7 @@ public class GroupCreationTest extends Base {
         adminpanelpage.navigateToCreateGroup();
         adminpanelpage.provideGroupCreationElements(name,description,year, maximumCapacity, startDate,endDate);
         adminpanelpage.clickCreateGroup();
+        adminpanelpage.verifySuccessfulGroupCreation();
 
     }
 

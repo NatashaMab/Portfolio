@@ -117,8 +117,8 @@ public class AdminPanelPage extends Utilities {
             WebElement fail = wait.until(ExpectedConditions.visibilityOfElementLocated(txtErrorMessage_xpath));
 
             Assert.assertEquals(fail.getText(),"A group with this name already exists", "Expected duplicate group name error was not displayed");
-
-            System.out.println("Test Passed Successfully However " + fail.getText() + " Therefore NO GROUP WAS CREATED!");
+            Assert.assertT
+            //System.out.println("Test Passed Successfully However " + fail.getText() + " Therefore NO GROUP WAS CREATED!");
         }
 
 
